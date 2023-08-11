@@ -76,4 +76,4 @@ From the Above Screenshot, While Inspecting the First UDP Packet **get-request**
 
 From the Above Screenshot, While Inspecting the First UDP Packet **get-reply** Packet Number **73**, The Source Port is **161** and the Destination port is **4343**(Host B 192.168.1.104 -> Host A 192.168.1.102).
 
-The Relationship between the port numbers in the two packets is **The source port in the get-request is same as the destination port in the get-response sent by Host A, Conversely, The Destination port in the get-request is same as the source port in the get-response sent by Host B.
+The Relationship between the port numbers in the two packets is **The source port in the get-request is same as the destination port in the get-response sent by Host A, Conversely, The Destination port in the get-request is same as the source port in the get-response sent by Host B.**
