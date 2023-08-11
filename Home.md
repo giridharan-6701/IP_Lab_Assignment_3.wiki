@@ -31,3 +31,49 @@ From the Above Screenshot, While Expanding the FLAG (SYN), We can see the segmen
 ## d. What is the sequence number of the SYNACK segment sent by gaia.cs.umass.edu to the client computer in reply to the SYN? 
 
 What is the value of the Acknowledgement field in the SYNACK segment? How did gaia.cs.umass.edu determine that value? What is it in the segment that identifies the segment as a SYNACK segment?
+
+
+# 2. Open the pcap file “udp” in Wireshark to answer the following questions
+
+## j. Select one UDP packet from your trace. From this packet, determine how many fields are in the UDP header. Name these fields.
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/d9a2b736-ef39-47ec-ad42-200a8971513a)
+
+From the Above Screenshot, While Opening a UDP Packet (73), The number of fields in the UDP header is **5**, Following Fields are:
+> Source Port
+
+> Destination Port
+
+> Length
+
+> Checksum
+
+> Payload
+
+## k. By consulting the displayed information in Wireshark’s packet content field for this packet, determine the length (in bytes) of each of the UDP header fields.
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/cae2dc6e-2d25-4b28-825d-b91128751bee)
+
+From the Above Screenshot, Any UDP Packet we are trying to open, The length of each of the UDP Header Fields is **8** Bytes.
+
+## l. The value in the Length field is the length of what? Verify your claim with your captured UDP packet.
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/273f2fbd-100a-46ab-844c-5a03f1074122)
+
+From the Above Screenshot, While Opening any UDP Packet, The Value in the length field is the length in octets including UDP Header and Data is **2** Bytes.
+
+## m. What is the protocol number for UDP? Give your answer in both hexadecimal and decimal notation.
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/8a5d9c52-3c4f-48a7-93d7-190a899a385d)
+
+From the Above Screenshot, While Opening any UDP Packet, Navigate to Internet Protocol Version 4> Protocol.
+> Protocol Number: 17
+
+> Hexadecimal: 11
+
+## n. Examine a pair of UDP packets in which your host sends the first UDP packet and the second UDP packet is a reply to this first UDP packet. (Hint: for a second packet to be sent in response to a first packet, the sender of the first packet should be the destination of the second packet). Describe the relationship between the port numbers in the two packets.
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/f690bc69-03e7-49f4-a95b-9cf11c2e0bc3)
+
+From the Above Screenshot, While Inspecting the First UDP Packet **get-request** Packet Number **72**, The Source Port is **4343** and the Destination port is **161**(Host A 192.168.1.102 -> Host B 192.168.1.104).
+
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/9f3f0ffc-7ee4-44dd-9ce8-49ff98492f1b)
+
+From the Above Screenshot, While Inspecting the First UDP Packet **get-reply** Packet Number **73**, The Source Port is **161** and the Destination port is **4343**(Host B 192.168.1.104 -> Host A 192.168.1.102).
+
+The Relationship between the port numbers in the two packets is **The source port in the get-request is same as the destination port in the get-response sent by Host A, Conversely, The Destination port in the get-request is same as the source port in the get-response sent by Host B.
