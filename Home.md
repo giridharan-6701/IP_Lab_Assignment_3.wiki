@@ -28,10 +28,33 @@ From the Above Screenshot, The Sequence number of the TCP SYN Segment is **0** t
 
 From the Above Screenshot, While Expanding the FLAG (SYN), We can see the segment that identifies the segment as a SYN segment.
 
-## d. What is the sequence number of the SYNACK segment sent by gaia.cs.umass.edu to the client computer in reply to the SYN? 
+## d. What is the sequence number of the SYNACK segment sent by gaia.cs.umass.edu to the client computer in reply to the SYN? What is the value of the Acknowledgement field in the SYNACK segment? How did gaia.cs.umass.edu determine that value? What is it in the segment that identifies the segment as a SYNACK segment?
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/cab5eb98-6085-4d5d-b23e-4574012a3eda)
 
-What is the value of the Acknowledgement field in the SYNACK segment? How did gaia.cs.umass.edu determine that value? What is it in the segment that identifies the segment as a SYNACK segment?
 
+From the Above Screenshot, The sequence number of the SYNACK segment sent by gaia.cs.umass.edu to the client computer in reply to the SYN is **0**, the value of the Acknowledgement field in the SYNACK segment is **1**, the gaia.cs.umass.edu sets the value to 1 to the initial SYN packet.
+
+## e. What is the sequence number of the TCP segment containing the HTTP POST command? Note that in order to find the POST command, you’ll need to dig into the packet content field at the bottom of the Wireshark window, looking for a segment with a “POST” within its DATA field.
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/1df73a4b-2a19-4d52-938f-12568e98f31d)
+
+From the Above Screenshot, The sequence number of the TCP segment containing the HTTP POST command is **1**, To Filter the Packets to find POST Method we need to use filter query **tcp.flags.push==1** to Filter out the PSH Packets, Packet Number **4** Contains the POST method.
+
+## f. Plot the RTT graph using Wireshark.
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/5858d709-f1d8-4363-a4b9-dd7c101d952d)
+
+To plow the RTT Graph Navigate Statistics> TCP STREAM GRAPHS > Round Trip Time.
+
+## g. What is the length of each of the first six TCP segments (HTTP POST)?
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/335858d4-ef3c-4cee-b7f9-d38a5210bf80)
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/905d741c-974e-4f5d-9719-b03ee36b2446)
+
+## h. Are there any retransmitted segments in the trace file? What did you check for (in the trace) in order to answer this question?
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/dd90767f-d553-434b-9539-1a72f7513ac5)
+
+From the Above Screenshot, There is no retransmitted segment in the trace file, We can find out by applying **tcp.analysis.retransmission**.
+
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/22eb7c20-45ca-4230-b532-670a7f43ded9)
+From the Above Screenshot, We can also say that there is no retransmission, as the Sequence number is increasing.
 
 # 2. Open the pcap file “udp” in Wireshark to answer the following questions
 
