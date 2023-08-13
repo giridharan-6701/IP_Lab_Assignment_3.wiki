@@ -40,7 +40,7 @@ From the Above Screenshot, The sequence number of the SYNACK segment sent by gai
 From the Above Screenshot, The sequence number of the TCP segment containing the HTTP POST command is **1**, To Filter the Packets to find POST Method we need to use filter query **tcp.flags.push==1** to Filter out the PSH Packets, Packet Number **4** Contains the POST method.
 
 ## f. Plot the RTT graph using Wireshark.
-![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/5858d709-f1d8-4363-a4b9-dd7c101d952d)
+![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/dbca558a-1732-429a-b320-1a01a250da2e)
 
 To plow the RTT Graph Navigate Statistics> TCP STREAM GRAPHS > Round Trip Time.
 
@@ -55,6 +55,12 @@ From the Above Screenshot, There is no retransmitted segment in the trace file, 
 
 ![image](https://github.com/giridharan-6701/IP_Lab_Assignment_3/assets/94190302/22eb7c20-45ca-4230-b532-670a7f43ded9)
 From the Above Screenshot, We can also say that there is no retransmission, as the Sequence number is increasing.
+
+## i. What is the throughput (bytes transferred per unit time) for the TCP connection? Explain how you calculated this value.
+
+Throughput is the Calculation of successful data transferred from source to destination within the time period. Higher Throughput means reliable fast data transfer, to calculate the Throughput in wireshark, Take the First ACK Packet (1 Byte No.4 Segment) and Last ACK Packet (164091 Bytes No.203 Segment), Find Difference Between Them Total Data = 164091 - 1 = **164090**. Total Transmission time can be calculated by the Difference of Time in First ACK Segment (0.026477 seconds in No.4 Segment) and the Time in Last ACK Segment (5.455830 seconds in No.203 Segment), Therefore Total time is 5.455830 - 0.026477 = **5.4294**. Therefore, Throughput of this TCP Connection = Total Data Transmitted / Total Time.
+
+> Throughput = 164090 / 5.4294 = **30222** Bytes/Sec.
 
 # 2. Open the pcap file “udp” in Wireshark to answer the following questions
 
